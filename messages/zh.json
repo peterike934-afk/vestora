@@ -125,8 +125,11 @@
   "switchToDark": "切换到深色模式",
   "switchToLight": "切换到浅色模式",
   "toggleMenu": "切换菜单",
+  "mobileNavigation": "移动导航",
+  "more": "更多",
   "expandSidebar": "展开侧边栏",
   "collapseSidebar": "收起侧边栏",
+  "backToWebsite": "返回网站",
   "maintenanceTitle": "我们马上回来",
   "maintenanceSub": "Vestora 正在进行例行维护，请稍后再来查看。"
 },
@@ -134,6 +137,11 @@
   "greeting": "早上好",
   "greetingWithName": "早上好，{name}",
   "subtitle": "以下是您账户今天的动态",
+  "accountOverview": "账户概览",
+  "availableBalance": "可用余额",
+  "accountCurrency": "主要账户货币",
+  "dataLoadFailed": "无法加载您的账户数据。请检查网络连接后重试。",
+  "retry": "重试",
   "txnTypes": { "deposit": "存款", "withdrawal": "提款", "adminCredit": "管理员入账", "adminDebit": "管理员扣款", "earlyWithdrawalFee": "Early withdrawal fee", "earlyWithdrawalFeeRefund": "Early withdrawal fee refund" },
   "common": { "loading": "加载中…" },
   "platformStatus": { "title": "平台状态", "viewStatusPage": "查看状态页面", "checkingSystems": "正在检查系统…" },
@@ -179,7 +187,8 @@
     "noTransactions": "暂无交易记录",
     "noTransactionsSub": "存款后会显示在这里——在核实前为待处理状态。",
     "pending": "待处理",
-    "rejected": "已拒绝"
+    "rejected": "已拒绝",
+    "verified": "已完成"
   }
 },
 "Deposit": {
@@ -254,6 +263,7 @@
 },
 "Portfolio": {
   "title": "投资组合",
+  "closedInvestments": "已结束的投资",
   "subtitle": "您的活跃投资与可用计划",
   "errors": {
     "validAmount": "请输入有效金额。",
@@ -400,12 +410,31 @@
   "availableBalance": "可用余额",
   "totalDeposited": "累计存入",
   "totalWithdrawn": "累计提取",
+  "netBalance": "净余额",
+  "walletBalanceLabel": "钱包余额",
+  "verifiedActivity": "已核实的交易",
+  "cardPreviewLabel": "Vestora Card 视觉预览",
+  "cardPreviewOnly": "预览 · 尚未发行",
+  "cardNumberMasked": "预览中的卡号已隐藏",
+  "cardholderLabel": "持卡人",
+  "cardholderPlaceholder": "您的姓名",
+  "cardExpiryLabel": "有效期至",
+  "cardComingSoon": "即将推出",
+  "cardFeatureTitle": "体验 Vestora Card",
+  "cardFeatureDescription": "更智能地访问和使用您的资金。",
+  "applyForCard": "申请卡片",
+  "cardPreviewDisclaimer": "仅供视觉预览 · 尚未发行任何卡片",
+  "cardNoticeTitle": "Vestora Card 即将推出",
+  "cardNoticeMessage": "Vestora Card 即将推出。我们正在打造优质的卡片体验。开放申请时，我们会通知您。",
+  "closeCardNotice": "关闭",
   "history": "交易历史",
   "loading": "加载中…",
+  "loadError": "无法加载钱包数据，请稍后重试。",
   "noTransactions": "暂无交易记录",
   "noTransactionsSub": "存款后即可开始——提交后会显示在这里，核实后会更新状态。",
   "pendingVerification": "待核实",
   "rejectedHint": "已拒绝——点击查看原因",
+  "statuses": { "verified": "已完成", "rejected": "已拒绝" },
   "txnTypes": {
     "deposit": "存款",
     "withdrawal": "提款",
@@ -544,5 +573,92 @@
     "uptime": "平台正常运行时间",
     "rating": "平均用户评分"
   }
-}
+},
+  "PerformanceChart": {
+    "title": "Investment performance",
+    "loading": "Loading performance…",
+    "emptyTitle": "No investment history yet",
+    "emptyDescription": "Your chart will appear here after your first investment.",
+    "excluded": "{count, plural, one {# closed investment without a recorded end date is not shown.} other {# closed investments without a recorded end date are not shown.}}",
+    "invested": "Invested",
+    "earningsCredited": "Earnings credited",
+    "valueToday": "Value today",
+    "vsRangeStart": "vs. start of period",
+    "rangeLabel": "Time range",
+    "ariaSummary": "Investment performance chart. Current value {value}.",
+    "note": "Based on your recorded investments, principal withdrawals and credited earnings. Today’s value is the current value of your active investments, including accrued earnings."
+  },
+  "InvestmentAssistant": {
+    "title": "Investment Chat",
+    "subtitle": "Answers from your own account",
+    "launcher": "Ask Vestora",
+    "open": "Open Investment Chat",
+    "close": "Close Investment Chat",
+    "refresh": "Refresh account data",
+    "loading": "Loading your account…",
+    "retry": "Try again",
+    "placeholder": "Ask about your balance, investments or transactions",
+    "send": "Send",
+    "openSupport": "Chat with our support team",
+    "rejectionReason": "Reason",
+    "noReasonGiven": "No reason was provided. Contact support for details.",
+    "investmentMeta": "{apy}% APY · {principal} invested",
+    "daysLeft": "{days, plural, one {# day left} other {# days left}}",
+    "type": {
+      "deposit": "Deposit",
+      "withdrawal": "Withdrawal",
+      "investment_withdrawal": "Investment withdrawal",
+      "investment_interest_claim": "Earnings claim",
+      "admin_credit": "Account credit",
+      "admin_debit": "Account debit"
+    },
+    "status": {
+      "pending": "Pending",
+      "verified": "Approved",
+      "rejected": "Rejected"
+    },
+    "metric": {
+      "available": "Available balance",
+      "heldForWithdrawals": "Held for pending withdrawals",
+      "pendingDeposits": "Deposits awaiting approval",
+      "investedValue": "Active investments value",
+      "claimableNow": "Earnings you can claim now",
+      "alreadyClaimed": "Earnings already claimed",
+      "valueAbovePrincipal": "Value above invested principal"
+    },
+    "action": {
+      "balance": "My balance",
+      "investments": "My investments",
+      "earnings": "My earnings",
+      "performance": "Performance chart",
+      "deposits": "Deposit status",
+      "withdrawals": "Withdrawal status",
+      "pending": "Pending transactions",
+      "rejected": "Rejected transactions",
+      "transactions": "Recent activity",
+      "support": "Talk to support"
+    },
+    "reply": {
+      "greeting": "Hi{name}! I can answer questions about your balance, investments, earnings and transactions using your live account data. What would you like to know?",
+      "help": "I can help with your balance, investments, earnings, performance and the status of your deposits and withdrawals. Pick a topic below or ask in your own words.",
+      "balance": "Your available balance is {balanceUsd}.",
+      "noInvestments": "You don’t have any active investments right now.",
+      "investments": "{count, plural, one {You have # active investment} other {You have # active investments}} worth {valueUsd} in total, from {principalUsd} invested.",
+      "noEarnings": "You don’t have any investment earnings yet.",
+      "earnings": "You can claim {claimableUsd} in earnings right now.",
+      "performance": "Here’s how your investments have moved over time.",
+      "noDeposits": "You haven’t made any deposits yet.",
+      "noWithdrawals": "You haven’t requested any withdrawals yet.",
+      "deposits": "Your deposits: {pending} pending, {approved} approved, {rejected} rejected. Pending deposits are added to your balance once an admin approves them.",
+      "withdrawals": "Your withdrawals: {pending} pending, {approved} approved, {rejected} rejected. Funds for pending withdrawals are held until they’re approved or returned to your balance if rejected.",
+      "noPending": "You have no pending transactions.",
+      "pending": "{count, plural, one {You have # pending transaction} other {You have # pending transactions}} awaiting review.",
+      "noRejected": "None of your transactions have been rejected.",
+      "rejected": "{count, plural, one {# transaction was rejected} other {# transactions were rejected}}. The reason from our team is shown below.",
+      "noTransactions": "You don’t have any transactions yet.",
+      "transactions": "Here’s your recent activity.",
+      "support": "Our support team can help with anything I can’t. Your conversation with them stays in the support chat.",
+      "loadFailed": "I couldn’t load your account data right now."
+    }
+  }
 }
