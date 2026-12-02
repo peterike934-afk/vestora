@@ -16,19 +16,30 @@ const page = (name) => readFileSync(join(root, 'app', '[locale]', '(dashboard)',
 
 // Returns the top-level function `name` from source (from its declaration
 // to the first closing brace at column 0).
-function extract(source, name) {
+function extract(source, name, prelude = '') {
   const start = source.indexOf(`function ${name}(`)
   assert.ok(start >= 0, `${name} found`)
   const end = source.indexOf('\n}', start)
-  return new Function(`${source.slice(start, end + 2)}\nreturn ${name}`)()
+  return new Function(`${prelude}\n${source.slice(start, end + 2)}\nreturn ${name}`)()
+}
+
+// V2 pages use icon components; stand-ins are enough to evaluate the
+// label/tone functions. The early fee rate is read from the page itself.
+const ICON_STUBS = `const ArrowDownLeft = 'in', ArrowUpRight = 'out', TrendingUp = 'up', CircleDollarSign = 'usd';
+const TRANSACTION_ICONS = { deposit: 'in', withdrawal: 'out', admin_credit: 'usd', admin_debit: 'usd' };`
+function earlyFeeRateDeclaration(source) {
+  const m = source.match(/^const EARLY_FEE_RATE = ([0-9.]+)\s*$/m)
+  assert.ok(m, 'EARLY_FEE_RATE declared on the portfolio page')
+  return Number(m[1])
 }
 
 const portfolio = page('portfolio')
 const wallet = page('wallet')
 const dashboard = page('dashboard')
-const calculatePreview = extract(portfolio, 'calculatePreview')
-const walletMeta = extract(wallet, 'txnMeta')
-const dashboardMeta = extract(dashboard, 'txnIconMeta')
+const pageEarlyFeeRate = earlyFeeRateDeclaration(portfolio)
+const calculatePreview = extract(portfolio, 'calculatePreview', `const EARLY_FEE_RATE = ${pageEarlyFeeRate};`)
+const walletMeta = extract(wallet, 'txnMeta', ICON_STUBS)
+const dashboardMeta = extract(dashboard, 'txnIconMeta', ICON_STUBS)
 const t = (key) => key
 
 // Plan P12 from tests/db/suites/_integrity_helpers.sql: 12% APY, 90 days.
@@ -67,11 +78,25 @@ test('preview uses only interest claimed on the remaining principal (withdrawn_c
   assert.equal(calculatePreview(half, 1000).interestEarned, 14.79)
 })
 
-test('preview, early withdrawal: unchanged Production behaviour (flat fee, no interest)', () => {
-  const p = calculatePreview(matured({ is_matured: false, started_at: new Date().toISOString() }), 400)
-  assert.equal(p.interestEarned, 0)
-  assert.equal(p.fee, 25)
-  assert.equal(p.payout, 375)
+// The server (request_investment_withdrawal) charges round(principal x
+// c_early_fee_rate, 2), does not use the plan's early_withdrawal_fee_usd, and
+// takes the fee from the wallet first: only a shortfall reduces the payout.
+// The preview must show exactly that.
+test('preview, early withdrawal matches the server: 10% fee, wallet first, no interest', () => {
+  const sql = readFileSync(join(root, 'supabase', 'migrations', '20261123000000_investment_financial_integrity.sql'), 'utf8')
+  const sqlRate = Number(sql.match(/c_early_fee_rate constant numeric := ([0-9.]+);/)[1])
+  assert.equal(pageEarlyFeeRate, sqlRate, 'portfolio page rate equals the SQL rate')
+  const early = matured({ is_matured: false, started_at: new Date().toISOString() })
+  const covered = calculatePreview(early, 400, 1000)
+  assert.equal(covered.interestEarned, 0)
+  assert.equal(covered.fee, 40)
+  assert.equal(covered.feeFromWallet, 40)
+  assert.equal(covered.payout, 400)
+  const partly = calculatePreview(early, 400, 15)
+  assert.equal(partly.feeFromWallet, 15)
+  assert.equal(partly.feeFromPayout, 25)
+  assert.equal(partly.payout, 375)
+  assert.equal(calculatePreview(early, 400, 0).payout, 360)
 })
 
 test('preview: empty or zero amount gives no preview', () => {
@@ -85,19 +110,19 @@ for (const [name, meta] of [['wallet', walletMeta], ['dashboard', dashboardMeta]
     const refund = meta('early_withdrawal_fee_refund', t)
     assert.equal(fee.label, 'txnTypes.earlyWithdrawalFee')
     assert.equal(refund.label, 'txnTypes.earlyWithdrawalFeeRefund')
-    assert.match(fee.color, /red/)
-    assert.match(refund.color, /green/)
+    assert.equal(fee.tone, 'negative')
+    assert.equal(refund.tone, 'positive')
   })
 }
 
 test('wallet: an investment withdrawal is money into the wallet (credit)', () => {
   const m = walletMeta('investment_withdrawal', t)
-  assert.match(m.color, /green/)
+  assert.equal(m.tone, 'positive')
   assert.equal(m.label, 'txnTypes.investmentWithdrawal')
 })
 
 test('wallet and dashboard amount signs: fee negative; refund and investment withdrawal positive', () => {
-  const sign = (source) => source.match(/const isNegative = ([^\n;]+)/)[1]
+  const sign = (source) => source.match(/const (?:isNegative|negative) =\s*([^;]+);/)[1]
   for (const source of [wallet, dashboard]) {
     const isNegative = new Function('tx', `return ${sign(source)}`)
     assert.equal(isNegative({ type: 'early_withdrawal_fee' }), true)

@@ -126,8 +126,11 @@
   "switchToDark": "التبديل إلى الوضع الداكن",
   "switchToLight": "التبديل إلى الوضع الفاتح",
   "toggleMenu": "تبديل القائمة",
+  "mobileNavigation": "التنقل على الهاتف",
+  "more": "المزيد",
   "expandSidebar": "توسيع الشريط الجانبي",
   "collapseSidebar": "طي الشريط الجانبي",
+  "backToWebsite": "العودة إلى الموقع",
   "maintenanceTitle": "سنعود قريبًا",
   "maintenanceSub": "فيستورا قيد الصيانة المجدولة. يرجى المحاولة مرة أخرى بعد قليل."
 },
@@ -135,6 +138,11 @@
   "greeting": "صباح الخير",
   "greetingWithName": "صباح الخير، {name}",
   "subtitle": "إليك ما يحدث في حسابك اليوم",
+  "accountOverview": "نظرة عامة على الحساب",
+  "availableBalance": "الرصيد المتاح",
+  "accountCurrency": "عملة الحساب الأساسية",
+  "dataLoadFailed": "تعذر تحميل بيانات حسابك. تحقق من اتصالك وحاول مرة أخرى.",
+  "retry": "حاول مرة أخرى",
   "txnTypes": { "deposit": "إيداع", "withdrawal": "سحب", "adminCredit": "إضافة إدارية", "adminDebit": "خصم إداري", "earlyWithdrawalFee": "Early withdrawal fee", "earlyWithdrawalFeeRefund": "Early withdrawal fee refund" },
   "common": { "loading": "جارٍ التحميل…" },
   "platformStatus": { "title": "حالة المنصة", "viewStatusPage": "عرض صفحة الحالة", "checkingSystems": "جارٍ فحص الأنظمة…" },
@@ -180,7 +188,8 @@
     "noTransactions": "لا توجد معاملات بعد",
     "noTransactionsSub": "بمجرد إجراء إيداع، سيظهر هنا — معلقًا حتى يتم التحقق منه.",
     "pending": "معلق",
-    "rejected": "مرفوض"
+    "rejected": "مرفوض",
+    "verified": "مكتمل"
   }
 },
 "Deposit": {
@@ -255,6 +264,7 @@
 },
 "Portfolio": {
   "title": "المحفظة",
+  "closedInvestments": "الاستثمارات المغلقة",
   "subtitle": "استثماراتك النشطة والخطط المتاحة",
   "errors": {
     "validAmount": "أدخل مبلغًا صالحًا.",
@@ -401,12 +411,31 @@
   "availableBalance": "الرصيد المتاح",
   "totalDeposited": "إجمالي المودَع",
   "totalWithdrawn": "إجمالي المسحوب",
+  "netBalance": "صافي الرصيد",
+  "walletBalanceLabel": "رصيد المحفظة",
+  "verifiedActivity": "المعاملات المؤكدة",
+  "cardPreviewLabel": "معاينة مرئية لبطاقة Vestora",
+  "cardPreviewOnly": "معاينة · غير مُصدرة",
+  "cardNumberMasked": "رقم البطاقة مخفي في المعاينة",
+  "cardholderLabel": "حامل البطاقة",
+  "cardholderPlaceholder": "اسمك",
+  "cardExpiryLabel": "صالحة حتى",
+  "cardComingSoon": "قريبًا",
+  "cardFeatureTitle": "احصل على بطاقة Vestora",
+  "cardFeatureDescription": "طريقة أذكى للوصول إلى أموالك وإنفاقها.",
+  "applyForCard": "تقدّم للحصول على البطاقة",
+  "cardPreviewDisclaimer": "معاينة مرئية فقط · لم يتم إصدار أي بطاقة",
+  "cardNoticeTitle": "بطاقة Vestora ستتوفر قريبًا",
+  "cardNoticeMessage": "بطاقة Vestora ستتوفر قريبًا. نعمل على تقديم تجربة بطاقة مميزة. سنُخطرك عند فتح باب التقديم.",
+  "closeCardNotice": "إغلاق",
   "history": "سجل المعاملات",
   "loading": "جارٍ التحميل…",
+  "loadError": "تعذر تحميل بيانات المحفظة. يُرجى المحاولة لاحقًا.",
   "noTransactions": "لا توجد معاملات بعد",
   "noTransactionsSub": "قم بإيداع لتبدأ — سيظهر هنا بمجرد إرساله، ويُحدَّث بمجرد التحقق منه.",
   "pendingVerification": "بانتظار التحقق",
   "rejectedHint": "مرفوض — اضغط لمعرفة السبب",
+  "statuses": { "verified": "مكتمل", "rejected": "مرفوض" },
   "txnTypes": {
     "deposit": "إيداع",
     "withdrawal": "سحب",
@@ -545,5 +574,92 @@
     "uptime": "وقت تشغيل المنصة",
     "rating": "متوسط تقييم المستخدمين"
   }
-}
+},
+  "PerformanceChart": {
+    "title": "Investment performance",
+    "loading": "Loading performance…",
+    "emptyTitle": "No investment history yet",
+    "emptyDescription": "Your chart will appear here after your first investment.",
+    "excluded": "{count, plural, one {# closed investment without a recorded end date is not shown.} other {# closed investments without a recorded end date are not shown.}}",
+    "invested": "Invested",
+    "earningsCredited": "Earnings credited",
+    "valueToday": "Value today",
+    "vsRangeStart": "vs. start of period",
+    "rangeLabel": "Time range",
+    "ariaSummary": "Investment performance chart. Current value {value}.",
+    "note": "Based on your recorded investments, principal withdrawals and credited earnings. Today’s value is the current value of your active investments, including accrued earnings."
+  },
+  "InvestmentAssistant": {
+    "title": "Investment Chat",
+    "subtitle": "Answers from your own account",
+    "launcher": "Ask Vestora",
+    "open": "Open Investment Chat",
+    "close": "Close Investment Chat",
+    "refresh": "Refresh account data",
+    "loading": "Loading your account…",
+    "retry": "Try again",
+    "placeholder": "Ask about your balance, investments or transactions",
+    "send": "Send",
+    "openSupport": "Chat with our support team",
+    "rejectionReason": "Reason",
+    "noReasonGiven": "No reason was provided. Contact support for details.",
+    "investmentMeta": "{apy}% APY · {principal} invested",
+    "daysLeft": "{days, plural, one {# day left} other {# days left}}",
+    "type": {
+      "deposit": "Deposit",
+      "withdrawal": "Withdrawal",
+      "investment_withdrawal": "Investment withdrawal",
+      "investment_interest_claim": "Earnings claim",
+      "admin_credit": "Account credit",
+      "admin_debit": "Account debit"
+    },
+    "status": {
+      "pending": "Pending",
+      "verified": "Approved",
+      "rejected": "Rejected"
+    },
+    "metric": {
+      "available": "Available balance",
+      "heldForWithdrawals": "Held for pending withdrawals",
+      "pendingDeposits": "Deposits awaiting approval",
+      "investedValue": "Active investments value",
+      "claimableNow": "Earnings you can claim now",
+      "alreadyClaimed": "Earnings already claimed",
+      "valueAbovePrincipal": "Value above invested principal"
+    },
+    "action": {
+      "balance": "My balance",
+      "investments": "My investments",
+      "earnings": "My earnings",
+      "performance": "Performance chart",
+      "deposits": "Deposit status",
+      "withdrawals": "Withdrawal status",
+      "pending": "Pending transactions",
+      "rejected": "Rejected transactions",
+      "transactions": "Recent activity",
+      "support": "Talk to support"
+    },
+    "reply": {
+      "greeting": "Hi{name}! I can answer questions about your balance, investments, earnings and transactions using your live account data. What would you like to know?",
+      "help": "I can help with your balance, investments, earnings, performance and the status of your deposits and withdrawals. Pick a topic below or ask in your own words.",
+      "balance": "Your available balance is {balanceUsd}.",
+      "noInvestments": "You don’t have any active investments right now.",
+      "investments": "{count, plural, one {You have # active investment} other {You have # active investments}} worth {valueUsd} in total, from {principalUsd} invested.",
+      "noEarnings": "You don’t have any investment earnings yet.",
+      "earnings": "You can claim {claimableUsd} in earnings right now.",
+      "performance": "Here’s how your investments have moved over time.",
+      "noDeposits": "You haven’t made any deposits yet.",
+      "noWithdrawals": "You haven’t requested any withdrawals yet.",
+      "deposits": "Your deposits: {pending} pending, {approved} approved, {rejected} rejected. Pending deposits are added to your balance once an admin approves them.",
+      "withdrawals": "Your withdrawals: {pending} pending, {approved} approved, {rejected} rejected. Funds for pending withdrawals are held until they’re approved or returned to your balance if rejected.",
+      "noPending": "You have no pending transactions.",
+      "pending": "{count, plural, one {You have # pending transaction} other {You have # pending transactions}} awaiting review.",
+      "noRejected": "None of your transactions have been rejected.",
+      "rejected": "{count, plural, one {# transaction was rejected} other {# transactions were rejected}}. The reason from our team is shown below.",
+      "noTransactions": "You don’t have any transactions yet.",
+      "transactions": "Here’s your recent activity.",
+      "support": "Our support team can help with anything I can’t. Your conversation with them stays in the support chat.",
+      "loadFailed": "I couldn’t load your account data right now."
+    }
+  }
 }

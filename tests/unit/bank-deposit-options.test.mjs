@@ -40,8 +40,13 @@ test('deposit page: Bank Pull renders only the message; no bank linking, no bank
   const bankBlock = src.slice(src.indexOf("{method === 'bank' && ("), src.indexOf("{method === 'wire' && ("))
   assert.match(bankBlock, /t\('bankPull\.comingSoon'\)/)
   assert.doesNotMatch(bankBlock, /onClick|button|input|createTransaction/, 'the Bank Pull panel has no actions')
-  assert.match(src, /onClick=\{\(\) => setMethod\('bank'\)\}/, 'Bank Pull tab stays visible and selectable')
-  assert.match(src, /\{t\('bankPull\.badge'\)\}/)
+  // V2 renders the method tabs from one `methods` list. Bank Pull must be in
+  // it unconditionally (not behind a setting), labelled with the badge, and
+  // every tab must be selectable.
+  const methods = src.slice(src.indexOf('const methods = ['), src.indexOf(']', src.lastIndexOf("{ id: 'bank'")) + 1)
+  assert.match(methods, /^\s*\{ id: 'bank', label: t\('methods\.bank'\), description: t\('bankPull\.badge'\)/m, 'Bank Pull tab stays visible, with the Coming Soon badge')
+  assert.doesNotMatch(methods.slice(methods.indexOf("{ id: 'bank'") - 12, methods.indexOf("{ id: 'bank'")), /\?\s*\[\s*$/, 'Bank Pull is not behind a condition')
+  assert.match(src, /onClick=\{\(\) => setMethod\(id\)\}/, 'every listed tab, Bank Pull included, is selectable')
 })
 
 test('deposit page: Bank Transfer shows Vestora bank details and submits a pending deposit claim for manual review', () => {
