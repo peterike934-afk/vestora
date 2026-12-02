@@ -1,9 +1,19 @@
 import "./globals.css";
 import { UserProvider } from "@/contexts/UserContext";
 import Script from "next/script";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
+// Site-wide defaults. No canonical here: it would be inherited by every page.
+// Public pages set their own canonical URL.
 export const metadata = {
-  title: "vestora",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description:
+    "Explore fixed-term plans, follow deposits and withdrawals, and keep every account action in one place.",
+  applicationName: SITE_NAME,
   icons: {
     icon: "/favicon.svg",
   },
